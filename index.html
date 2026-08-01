@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transfer - FINTECH REFUND BANK OF ENGLAND</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .alert-notification {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-icon {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .alert-text h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .alert-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 30px;
+            font-weight: bolder;
+            margin-top: 8px;
+            color: red;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .card-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 30px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .transfer-amount {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .transfer-amount .label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .transfer-amount .amount {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .transfer-amount .status {
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .bank-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .bank-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .bank-card h3 {
+            font-size: 14px;
+            color: #667eea;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .bank-card p {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 25px 0;
+        }
+
+        .reference-number {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            border: 1px dashed #667eea;
+        }
+
+        .reference-number .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .reference-number .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+    }
+
+        .status {
+            font-weight: bolder;
+            font-size: 100px;
+            color: red;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bank-info {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                padding: 20px 15px;
+            }
+
+            .card-header h1 {
+                font-size: 22px;
+            }
+
+            .card-body {
+                padding: 20px 15px;
+            }
+
+            .transfer-amount .amount {
+                font-size: 36px;
+            }
+
+            .alert-notification {
+                padding: 15px;
+            }
+
+            .alert-text h2 {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card-header {
+                padding: 15px 10px;
+            }
+
+            .card-header h1 {
+                font-size: 18px;
+            }
+
+            .card-body {
+                padding: 15px 10px;
+            }
+
+            .detail-item {
+                padding: 12px;
+            }
+
+            .detail-value {
+                font-size: 14px;
+            }
+
+            .transfer-amount .amount {
+                font-size: 28px;
+            }
+
+            button {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Alert Notification -->
+        <div class="alert-notification">
+            <div class="alert-content">
+                <div class="alert-icon">✓</div>
+                <div class="alert-text">
+                    <h2>Transfer Initiated and Pending</h2>
+                    <p>  </p>
+                     <div class="status-badge">⏳ PENDING </div
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Main Card -->
+        <div class="main-card">
+            <div class="card-header">
+                <h1>FINTECH REFUND BANK OF UK</h1>
+                <p> Bank Transfer Confirmation</p>
+            </div>
+
+            <div class="card-body">
+                <!-- Transfer Amount -->
+                <div class="transfer-amount">
+                    <div class="label">Transfer Amount</div>
+                    <div class="amount"> £5500</div>
+                    <div class="status">Status: PENDING</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Receiver Information -->
+                <div class="section">
+                    <div class="section-title">📋 Receiver Information</div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Receiver Name</div>
+                            <div class="detail-value">ALISON UDEN</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Account Number</div>
+                            <div class="detail-value">88079058</div>
+
+                             <div class="detail-label">Sort Code</div>
+                            <div class="detail-value">60-10-15</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Details -->
+                <div class="section">
+                    <div class="section-title">🏦 Bank Details</div>
+                    <div class="bank-info">
+                        <div class="bank-card">
+                            <h3>Sending Bank</h3>
+                            <p>FINTECH REFUND BANK OF ENGLAND</p>
+                        </div>
+                        <div class="bank-card">
+                            <h3>Receiving Bank</h3>
+                            <p>TD UK Trust</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Swift/BIC Information -->
+                <div class="section">
+                    <div class="section-title">🔐 Swift & Routing Information</div>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">SWIFT/BIC Code</div>
+                            <div class="detail-value">TDOMCATTTOR</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Transfer Type</div>
+                            <div class="detail-value"> Bank Transfer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reference Number -->
+                <div class="reference-number">
+                    <div class="label">Transaction Reference Number</div>
+                    <div class="value">TRF-2026-05-7-4829</div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="printTransfer()">🖨️ UK NUMBER 1 TRUSTED BANK</button>
+                    <button class="btn-secondary" onclick="downloadPDF()">⬇️ 100% SATISFACTION GUARANTEED</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 FINTECH REFUND BANK OF UK. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        function printTransfer() {
+            window.print();
+        }
+
+        function downloadPDF() {
+            alert('PDF download feature would be implemented in a production environment.');
+        }
+
+        // Show alert on page load
+        window.addEventListener('load', function() {
+            console.log('Bank Transfer Confirmation Page Loaded');
+            console.log('Transfer Details:');
+            console.log('- Amount: $6,250.00 CAD');
+            console.log('- Receiver: ANA RAPOSO');
+            console.log('- Account: 05436493331');
+            console.log('- Receiving Bank: TD Canada Trust');
+            console.log('- Status: PENDING');
+        });
+    </script>
+</body>
+</html>
